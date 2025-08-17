@@ -1,84 +1,127 @@
-# Multi-Agent Streamlit Prototype for Data Analysis
+# Manuverse AI - Multi-Agent Data Analysis
 
-A sophisticated Streamlit application that demonstrates a multi-agent system for automated data analysis. The system processes user queries in natural language and generates insights with visualizations from uploaded data files.
+A sophisticated data analysis platform featuring a ChatGPT-style dark themed React frontend and a powerful Python multi-agent backend system.
 
-## 🚀 Features
+## 🎨 Features
 
-### Multi-Agent Architecture
-- **File Ingestion Agent**: Handles CSV, Excel, and text file uploads with automatic type detection
-- **Query Understanding Agent**: Translates natural language queries into structured analysis plans
+### Frontend (React)
+- **ChatGPT-style Dark Theme**: Beautiful dark UI with GitHub-inspired colors
+- **Real-time Chat Interface**: Interactive chat with AI agents
+- **File Upload**: Drag & drop support for CSV, Excel, and text files
+- **Data Preview**: Sidebar showing uploaded file information
+- **Chart Visualization**: Dynamic charts using Recharts library
+- **Responsive Design**: Works on desktop and mobile devices
+- **Markdown Support**: Rich text formatting in chat messages
+
+### Backend (Python Multi-Agent System)
+- **File Ingestion Agent**: Handles CSV, Excel, and text file uploads
+- **Query Understanding Agent**: Translates natural language queries into structured plans
 - **Data Analysis Agent**: Executes pandas operations based on query plans
 - **Visualization Agent**: Dynamically generates matplotlib chart code
 - **Response Generation Agent**: Formats comprehensive responses with text and visualizations
 
-### Supported Operations
-- **Aggregations**: Sum, average, count, statistical summaries
-- **Grouping**: Group by categorical variables with aggregations
-- **Distributions**: Histograms and statistical distributions
-- **Time Series**: Basic time-based analysis (when date columns are present)
-- **Custom Queries**: Flexible query parsing for various analysis types
+## 🚀 Quick Start
 
-### File Support
-- **CSV files**: Comma-separated values with automatic delimiter detection
-- **Excel files**: .xlsx and .xls formats with sheet processing
-- **Text files**: Basic text processing and analysis
-
-## 📋 Requirements
-
+### Prerequisites
 - Python 3.8+
-- Streamlit 1.28.0+
-- pandas 2.0.0+
-- numpy 1.24.0+
-- matplotlib 3.7.0+
-- openpyxl 3.1.0+ (for Excel support)
+- Node.js 16+
+- npm or yarn
 
-## 🛠️ Installation
+### Installation
 
-### Option 1: Quick Setup (Windows)
-1. **Clone or download this repository**
-2. **Run the setup script**:
+1. **Clone the repository**:
    ```bash
-   setup_venv.bat
-   ```
-3. **Activate virtual environment and run**:
-   ```bash
-   venv\Scripts\activate.bat
-   streamlit run multi_agent_data_analysis.py
+   git clone <repository-url>
+   cd Manuverse_Updated_UI
    ```
 
-### Option 2: Manual Setup
-1. **Clone or download this repository**
-2. **Create a virtual environment** (recommended):
+2. **Install Python dependencies**:
    ```bash
-   python -m venv venv
-   ```
-3. **Activate virtual environment**:
-   - Windows: `venv\Scripts\activate.bat`
-   - Linux/Mac: `source venv/bin/activate`
-4. **Install dependencies**:
-   ```bash
+   cd manuverse_ai
    pip install -r requirements.txt
+   cd ..
    ```
-5. **Run the application**:
+
+3. **Install API Bridge dependencies**:
    ```bash
-   streamlit run multi_agent_data_analysis.py
+   cd api_bridge
+   pip install -r requirements.txt
+   cd ..
    ```
 
-### Important Notes
-- **Virtual Environment**: Highly recommended to avoid numpy/matplotlib compatibility issues
-- **Large Database File**: The mining process database file (175MB) is not included in the repository due to GitHub file size limits
-- **Sample Data**: The application includes sample data generation for testing
+4. **Install Frontend dependencies**:
+   ```bash
+   cd frontend
+   npm install
+   cd ..
+   ```
 
-4. **Access the application** in your browser at `http://localhost:8501`
+### Running the Application
+
+#### Option 1: Using the startup scripts
+
+**Windows:**
+```bash
+start_app.bat
+```
+
+**Unix/Linux/Mac:**
+```bash
+chmod +x start_app.sh
+./start_app.sh
+```
+
+#### Option 2: Manual startup
+
+1. **Start the Flask API Bridge**:
+   ```bash
+   cd api_bridge
+   python app.py
+   ```
+
+2. **Start the React Frontend** (in a new terminal):
+   ```bash
+   cd frontend
+   npm start
+   ```
+
+3. **Open your browser** and go to `http://localhost:3000`
+
+## 🏗️ Architecture
+
+```
+Manuverse_Updated_UI/
+├── manuverse_ai/                 # Original Python backend
+│   ├── multi_agent_data_analysis.py
+│   ├── requirements.txt
+│   └── ...
+├── api_bridge/                   # Flask API bridge
+│   ├── app.py
+│   └── requirements.txt
+├── frontend/                     # React frontend
+│   ├── src/
+│   │   ├── App.js
+│   │   ├── components/
+│   │   └── ...
+│   ├── package.json
+│   └── ...
+├── start_app.bat                 # Windows startup script
+├── start_app.sh                  # Unix startup script
+└── README.md
+```
+
+### Data Flow
+```
+User Input → React Frontend → Flask API Bridge → Python Multi-Agent System → Response
+```
 
 ## 💡 Usage
 
 ### Getting Started
-1. **Upload a file** using the sidebar file uploader
-2. **Review the data preview** and column type detection
-3. **Ask questions** about your data in the query box
-4. **Click "Analyze"** to process your query through the multi-agent system
-5. **View results** including generated charts and detailed analysis
+1. **Upload a file** using the drag & drop interface in the sidebar
+2. **Review the data preview** showing columns and sample rows
+3. **Ask questions** about your data in the chat interface
+4. **View results** including generated charts and detailed analysis
 
 ### Example Queries
 - `"What is the total sum of sales?"`
@@ -88,134 +131,108 @@ A sophisticated Streamlit application that demonstrates a multi-agent system for
 - `"Group the data by product category"`
 - `"What's the distribution of prices?"`
 
-### Sample Data
-Click the "Generate Sample Sales Data" button to create demo data for testing the system.
+### Supported File Formats
+- **CSV files**: Comma-separated values
+- **Excel files**: .xlsx and .xls formats
+- **Text files**: Basic text processing
+- **Word files**: .doc format
 
-## 🏗️ Architecture Details
+## 🎨 Theme Colors
 
-### Agent Workflow
-```
-User Query → Query Understanding → Data Analysis → Visualization → Response Generation
-     ↑              ↓                    ↓             ↓              ↓
-File Upload → Column Metadata → Analysis Plan → Chart Code → Final Display
-```
+The UI uses a GitHub-inspired dark theme:
 
-### Key Components
-
-#### FileIngestionAgent
-- Handles multiple file formats
-- Automatic data type inference
-- Column metadata extraction
-- Error handling for corrupted files
-
-#### QueryUnderstandingAgent
-- Natural language processing (mock implementation)
-- Query pattern matching
-- Structured plan generation
-- Intent classification
-
-#### DataAnalysisAgent
-- Pandas operations execution
-- Statistical calculations
-- Data aggregation and grouping
-- Error-safe data processing
-
-#### VisualizationAgent
-- Dynamic matplotlib code generation
-- Chart type selection based on data
-- Customizable visualizations
-- Code execution in isolated namespace
-
-#### ResponseGenerationAgent
-- Comprehensive response formatting
-- Chart rendering and display
-- Result summarization
-- Error reporting
+- **Background**: `#0d1117` (main), `#161b22` (sidebar)
+- **Text**: `#c9d1d9` (primary), `#7d8590` (secondary)
+- **Borders**: `#30363d`
+- **Accent**: `#58a6ff` (blue), `#238636` (green)
+- **Error**: `#f85149` (red)
 
 ## 🔧 Configuration
 
-### Session State Management
-The application maintains state across user interactions:
-- `data`: Current DataFrame
-- `column_metadata`: Column type information
-- `analysis_history`: Previous queries and results
-- `current_file`: Current uploaded file name
+### API Endpoints
+- `POST /api/upload` - Upload files
+- `POST /api/analyze` - Send analysis queries
+- `GET /api/health` - Health check
+- `POST /api/sample-data` - Generate sample data
 
-### Customization Options
-- Modify agent prompts in respective classes
-- Add new analysis operations in `DataAnalysisAgent`
-- Extend chart types in `VisualizationAgent`
-- Customize UI layout in the main function
+### Ports
+- **Frontend**: `http://localhost:3000`
+- **API Bridge**: `http://localhost:5000`
+
+## 🛠️ Development
+
+### Frontend Development
+```bash
+cd frontend
+npm start          # Start development server
+npm build          # Build for production
+npm test           # Run tests
+```
+
+### Backend Development
+```bash
+cd api_bridge
+python app.py      # Start Flask server
+```
+
+### Adding New Features
+1. **New Chart Types**: Update `ChartDisplay.js` component
+2. **New Analysis Types**: Extend the Python agents in `multi_agent_data_analysis.py`
+3. **UI Components**: Add new components in `frontend/src/components/`
+
+## 📱 Responsive Design
+
+The interface is fully responsive and works on:
+- Desktop (1200px+)
+- Tablet (768px - 1199px)
+- Mobile (320px - 767px)
+
+## 🔗 Integration
+
+The system integrates:
+- **React Frontend**: Modern UI with dark theme
+- **Flask API Bridge**: RESTful API endpoints
+- **Python Multi-Agent System**: Advanced data analysis
+- **Pandas**: Data manipulation and analysis
+- **Matplotlib**: Chart generation
+- **Recharts**: Frontend chart visualization
 
 ## 🐛 Troubleshooting
 
 ### Common Issues
-1. **File Upload Errors**: Check file format and encoding
-2. **Chart Display Issues**: Verify matplotlib backend configuration
-3. **Memory Errors**: Large files may require chunking
-4. **Query Parsing**: Use clear, descriptive language for queries
+
+1. **Port already in use**:
+   - Change ports in `api_bridge/app.py` and `frontend/package.json`
+   - Kill existing processes using the ports
+
+2. **Module not found errors**:
+   - Ensure all dependencies are installed
+   - Check Python path includes the `manuverse_ai` directory
+
+3. **CORS errors**:
+   - Ensure the Flask API is running on the correct port
+   - Check CORS configuration in `api_bridge/app.py`
 
 ### Debug Mode
-Add the following to enable debug information:
-```python
-st.set_option('client.showErrorDetails', True)
-```
-
-## 🔮 Future Enhancements
-
-### Planned Features
-- **Real API Integration**: Replace mock agents with actual Gemini API calls
-- **Advanced Analytics**: Time series analysis, correlation matrices
-- **Interactive Charts**: Plotly integration for dynamic visualizations
-- **Export Options**: PDF reports, chart downloads
-- **Multi-file Analysis**: Compare datasets across files
-- **Natural Language Responses**: Enhanced response generation
-
-### Scalability Improvements
-- **Async Processing**: Non-blocking analysis for large datasets
-- **Caching**: Redis integration for analysis results
-- **Database Support**: Direct database connections
-- **Cloud Storage**: S3/GCS file uploads
-
-## 📝 Development
-
-### Code Structure
-```
-multi_agent_data_analysis.py
-├── FileIngestionAgent
-├── QueryUnderstandingAgent
-├── DataAnalysisAgent
-├── VisualizationAgent
-├── ResponseGenerationAgent
-└── main() - Streamlit app logic
-```
-
-### Adding New Agents
-1. Create a new class following the existing pattern
-2. Implement static methods for agent operations
-3. Add integration points in the main workflow
-4. Update session state management as needed
-
-### Testing
-Test the application with various scenarios:
-- Different file types and sizes
-- Edge cases in queries
-- Error conditions
-- UI responsiveness
+- Frontend: Check browser console for errors
+- Backend: Check Flask server logs
+- API Bridge: Check Python console output
 
 ## 📄 License
 
-This project is provided as-is for educational and demonstration purposes.
+This project is part of the Manuverse AI Multi-Agent Data Analysis system.
 
 ## 🤝 Contributing
 
-Feel free to fork this project and submit pull requests for improvements:
-- Bug fixes
-- New agent types
-- Enhanced query parsing
-- Additional chart types
-- UI/UX improvements
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test thoroughly
+5. Submit a pull request
 
----
+## 📞 Support
 
-**Built with ❤️ using Streamlit and Python**
+For issues and questions:
+1. Check the troubleshooting section
+2. Review the documentation
+3. Open an issue on the repository 
